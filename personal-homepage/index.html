@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>个人主页 | GIS 开发者</title>
+
+    <!-- Open Graph 分享预览标签 -->
+    <meta property="og:title" content="汪一凡 · GIS 开发者" />
+    <meta property="og:description" content="专注于地理信息系统开发、空间数据分析与可视化。用代码探索地理之美，用地图讲述空间故事。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://swkhwyf.github.io/personal-homepage" />
+    <meta property="og:image" content="https://swkhwyf.github.io/personal-homepage/avatar.png" />
+    <meta property="og:image:alt" content="汪一凡的个人主页" />
+
+    <!-- Leaflet CSS -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <!-- 公共样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+    <!-- ===== Navigation ===== -->
+    <nav>
+        <div class="container">
+            <div class="nav-logo">GIS<span>.</span>Dev</div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" class="active">首页</a></li>
+                <li><a href="#about">关于</a></li>
+                <li><a href="#skills">技能</a></li>
+                <li><a href="#projects">项目</a></li>
+                <li><a href="#full-map">地图</a></li>
+                <li><a href="#contact">联系</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== Hero ===== -->
+    <section id="hero">
+        <div class="hero-dots" id="heroDots"></div>
+        <div class="hero-content">
+            <h1>你好，我是 <span>汪一凡</span></h1>
+            <p class="subtitle">GIS 开发者 · 空间数据工程师</p>
+            <p class="tagline">
+                专注于地理信息系统开发、空间数据分析与可视化。<br />
+                用代码探索地理之美，用地图讲述空间故事。
+            </p>
+            <a href="#projects" class="hero-btn">查看项目</a>
+        </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">关于我</h2>
+            <div class="about-grid">
+                <div class="about-avatar">🗺️</div>
+                <div class="about-text">
+                    <h3>一名热爱 GIS 的前端开发者</h3>
+                    <p>
+                        我拥有地理信息科学背景，长期从事 WebGIS 开发与空间数据可视化工作。
+                        擅长将地理数据转化为直观、交互式的地图应用，让复杂的地理信息一目了然。
+                    </p>
+                    <p>
+                        熟练运用 Leaflet、OpenLayers、CesiumJS 等地图框架，
+                        结合 Vue / React 构建企业级地理信息平台。
+                        热衷于探索遥感影像处理、路径分析、热力图渲染等 GIS 技术。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">技术栈</h2>
+            <div class="skills-grid">
+                <div class="skill-tag"><span class="icon">🗺️</span>Leaflet</div>
+                <div class="skill-tag"><span class="icon">🌍</span>OpenLayers</div>
+                <div class="skill-tag"><span class="icon">🛰️</span>CesiumJS</div>
+                <div class="skill-tag"><span class="icon">📡</span>GeoServer</div>
+                <div class="skill-tag"><span class="icon">🗃️</span>PostGIS</div>
+                <div class="skill-tag"><span class="icon">📊</span>QGIS</div>
+                <div class="skill-tag"><span class="icon">⚛️</span>React</div>
+                <div class="skill-tag"><span class="icon">🟢</span>Vue</div>
+                <div class="skill-tag"><span class="icon">🌐</span>JavaScript</div>
+                <div class="skill-tag"><span class="icon">🐍</span>Python</div>
+                <div class="skill-tag"><span class="icon">📦</span>Node.js</div>
+                <div class="skill-tag"><span class="icon">🗄️</span>MongoDB</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GIS Projects ===== -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">GIS 项目</h2>
+            <div class="projects-grid" id="projectsGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== Full Interactive Map ===== -->
+    <section id="full-map">
+        <div class="container">
+            <h2 class="section-title">项目分布总览</h2>
+            <div class="map-wrap" id="fullMapContainer"></div>
+        </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">联系我</h2>
+            <div class="contact-links">
+                <a href="mailto:swkhwyf@gmail.com">
+                    <span class="icon">✉️</span> swkhwyf@gmail.com
+                </a>
+                <a href="https://github.com/SWKHwyf" target="_blank" rel="noopener">
+                    <span class="icon">🐙</span> GitHub
+                </a>
+                <a href="https://www.linkedin.com" target="_blank" rel="noopener">
+                    <span class="icon">🔗</span> LinkedIn
+                </a>
+                <a href="https://space.bilibili.com" target="_blank" rel="noopener">
+                    <span class="icon">📺</span> Bilibili
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer>
+        <div class="container">
+            &copy; 2026 <span>汪一凡</span> · 用 GIS 连接世界
+        </div>
+    </footer>
+
+    <!-- ===== Map Modal ===== -->
+    <div class="map-modal" id="mapModal">
+        <div class="map-modal-content">
+            <button class="close-modal" id="closeModal">✕</button>
+            <div id="modalMapContainer" style="width:100%;height:100%;"></div>
+        </div>
+    </div>
+
+    <!-- ===== Leaflet JS ===== -->
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+
+    <!-- ===== 项目数据（修改项目请编辑此文件） ===== -->
+    <script src="js/projects.js"></script>
+
+    <!-- ===== 主逻辑脚本 ===== -->
+    <script src="js/main.js"></script>
+</body>
+</html>
