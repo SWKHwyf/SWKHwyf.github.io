@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>项目详情 | 个人主页</title>
+
+    <!-- Open Graph 分享预览标签 -->
+    <meta property="og:title" content="项目详情 - 个人主页" />
+    <meta property="og:description" content="查看 GIS 项目的详细信息，包括功能亮点、技术栈和交互地图。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://swkhwyf.github.io/personal-homepage/project.html" />
+    <meta property="og:image" content="https://swkhwyf.github.io/personal-homepage/avatar.png" />
+    <meta property="og:image:alt" content="项目详情页" />
+
+    <!-- Leaflet CSS -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <!-- 公共样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+    <!-- ===== 详情页顶部导航 ===== -->
+    <nav class="detail-nav">
+        <div class="container">
+            <a href="index.html" class="back-link">← 返回首页</a>
+            <div class="nav-logo">GIS<span>.</span>Dev</div>
+        </div>
+    </nav>
+
+    <!-- ===== 项目详情容器（由 JS 动态填充） ===== -->
+    <div id="detailContent"></div>
+
+    <!-- ===== Footer ===== -->
+    <footer>
+        <div class="container">
+            &copy; 2026 <span>汪一凡</span> · 用 GIS 连接世界
+        </div>
+    </footer>
+
+    <!-- ===== Leaflet JS ===== -->
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+
+    <!-- ===== 项目数据 ===== -->
+    <script src="js/projects.js"></script>
+
+    <!-- ===== 主逻辑脚本（自动识别为详情页模式） ===== -->
+    <script src="js/main.js"></script>
+</body>
+</html>
