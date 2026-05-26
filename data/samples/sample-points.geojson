@@ -1,0 +1,35 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "天安门", "value": 95, "type": "监测站" },
+      "geometry": { "type": "Point", "coordinates": [116.3975, 39.9085] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "奥林匹克公园", "value": 78, "type": "监测站" },
+      "geometry": { "type": "Point", "coordinates": [116.3985, 39.9915] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "海淀区", "value": 82, "type": "监测站" },
+      "geometry": { "type": "Point", "coordinates": [116.3103, 39.9560] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "朝阳区", "value": 88, "type": "监测站" },
+      "geometry": { "type": "Point", "coordinates": [116.4864, 39.9215] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "通州区", "value": 72, "type": "监测站" },
+      "geometry": { "type": "Point", "coordinates": [116.6570, 39.9023] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "大兴区", "value": 65, "type": "监测站" },
+      "geometry": { "type": "Point", "coordinates": [116.3380, 39.7285] }
+    }
+  ]
+}

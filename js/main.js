@@ -138,37 +138,54 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* ====================================================
-   底部全幅交互地图
+   底部全幅交互地图 — 自定义多图层版本
    ==================================================== */
+let mapInstance = null;
+
 function renderFullMap() {
     const fullMapEl = document.getElementById('fullMapContainer');
     if (!fullMapEl) return;
 
-    const fullMap = L.map(fullMapEl, {
-        center: [32, 110],
-        zoom: 4,
-        zoomControl: true
-    });
-    createTileLayer().addTo(fullMap);
-
-    // 标记所有项目
-    projects.forEach(p => {
-        const marker = L.marker([p.lat, p.lng], { icon: zimaIcon });
-        marker.bindPopup(`<b style="color:#00C8FF">${p.name}</b><br/>${p.desc.slice(0, 50)}...`);
-        marker.addTo(fullMap);
-    });
-
-    // 调整到覆盖所有标记的 bounds
-    if (projects.length > 0) {
-        const lats = projects.map(p => p.lat);
-        const lngs = projects.map(p => p.lng);
-        fullMap.fitBounds([
-            [Math.min(...lats), Math.min(...lngs)],
-            [Math.max(...lats), Math.max(...lngs)]
-        ], { padding: [40, 40] });
+    // 如果已有地图实例，先销毁
+    if (mapInstance) {
+        mapInstance.remove();
+        mapInstance = null;
     }
 
-    setTimeout(() => fullMap.invalidateSize(), 300);
+    mapInstance = L.map(fullMapEl, {
+        center: [39.90, 116.40],
+        zoom: 9,
+        zoomControl: true
+    });
+    createTileLayer().addTo(mapInstance);
+
+    // 异步加载所有自定义图层
+    loadAllLayers(mapInstance).then(layerMap => {
+        createLayerPanel(layerMap);
+
+        // 调整视图到所有可见图层的范围
+        const allBounds = [];
+        mapLayers.forEach(cfg => {
+            if (!cfg.visible) return;
+            const layer = layerMap[cfg.id];
+            if (!layer) return;
+            try {
+                const bounds = layer.getBounds();
+                if (bounds.isValid()) allBounds.push(bounds);
+            } catch (e) {
+                // 某些图层可能没有 getBounds
+            }
+        });
+
+        if (allBounds.length > 0) {
+            const combined = allBounds.reduce((acc, b) => acc.extend(b));
+            mapInstance.fitBounds(combined, { padding: [40, 40], maxZoom: 13 });
+        }
+    });
+
+    setTimeout(() => {
+        if (mapInstance) mapInstance.invalidateSize();
+    }, 300);
 }
 
 /* ====================================================
