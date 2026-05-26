@@ -58,30 +58,6 @@ personal-homepage/
 
 > **注意：** 请确保 `id` 唯一，否则详情页链接会冲突。
 
-## 🌐 如何部署
-
-### 方式一：GitHub Pages（推荐）
-
-1. 在 GitHub 上创建一个仓库，例如 `personal-homepage`
-2. 将本文件夹所有文件推送到仓库的 `main` 分支（或 `gh-pages` 分支）
-3. 进入仓库 **Settings → Pages**，将 Source 设为对应分支
-4. 访问 `https://你的用户名.github.io/personal-homepage/`
-
-### 方式二：任意静态托管
-
-直接将 `personal-homepage/` 文件夹下的内容上传到任何静态托管服务（如 Vercel、Netlify、阿里云 OSS 等）。
-
-## 🔗 分享页面
-
-分享链接示例：
-
-| 页面 | 链接 |
-|------|------|
-| 主页 | `https://你的域名/personal-homepage/` |
-| 项目详情 | `https://你的域名/personal-homepage/project.html?id=proj-1` |
-
-分享到微信/微博时，会自动显示 OG 标签定义的标题、描述和预览图。
-
 ## ⚙️ 自定义主页内容
 
 编辑 `index.html` 中的以下部分：
